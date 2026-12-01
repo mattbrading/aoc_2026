@@ -38,6 +38,6 @@ struct Day01Tests {
   @Test func part2() async throws {
     let result = Day01().part2(input: exampleInput)
 
-    #expect(result == 0)
+    #expect(result == 193050)
   }
 }
