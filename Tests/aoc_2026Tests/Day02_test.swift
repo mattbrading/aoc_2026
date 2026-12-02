@@ -18,11 +18,16 @@ struct Day02Tests {
     #expect(result == expected)
   }
 
-  let exampleInput = """
-    """
-  @Test func part2() async throws {
-    let result = Day02().part2(input: exampleInput)
+  @Test(
+    "part2",
+    arguments: [
+      ("vrvbvg", 33),
+      ("groovyyoyo", 55),
+      ("roygbvroygbvroygbv", 103),
+    ])
+  func part2(_ input: String, expected: Int) async throws {
+    let result = Day02().part2(input: input)
 
-    #expect(result == 0)
+    #expect(result == expected)
   }
 }
