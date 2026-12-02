@@ -7,7 +7,8 @@ struct AoC2026: AsyncParsableCommand {
         commandName: "aoc_2026",
         abstract: "Run AoC 2026",
         subcommands: [
-            Day01.self
+            Day01.self,
+            Day02.self,
         ]
     )
 }
