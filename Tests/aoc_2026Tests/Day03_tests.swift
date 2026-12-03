@@ -5,8 +5,6 @@ import Testing
 @Suite("Day 03 Tests")
 struct Day03Tests {
 
-  let exampleInput = """
-    """
   @Test(
     "Part 1",
     arguments: [
@@ -53,9 +51,53 @@ struct Day03Tests {
     #expect(result == expected)
   }
 
-  @Test func part2() async throws {
-    let result = Day03().part2(input: exampleInput)
+  @Test(
+    "Part 2",
+    arguments: [
+      (
+        """
+        .#...
+        ....#
+        .....
+        #....
+        ...#.
+        """, 1
+      ),
+      (
+        """
+        ..#....
+        ....#..
+        .#....#
+        ...#...
+        #....#.
+        ..#....
+        ....#..
+        """, 6
+      ),
+      (
+        """
+        #.###
+        .##.#
+        ##.##
+        .#.#.
+        .##.#
+        """, 5
+      ),
+      (
+        """
+        #######
+        #######
+        #######
+        #######
+        #######
+        #######
+        #######
+        """, 196
+      ),
+    ])
+  func part2(_ input: String, expected: Int) async throws {
+    let result = Day03().part2(input: input)
 
-    #expect(result == 0)
+    #expect(result == expected)
   }
 }
