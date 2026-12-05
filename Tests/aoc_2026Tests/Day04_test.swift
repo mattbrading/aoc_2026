@@ -20,9 +20,26 @@ struct Day04Tests {
     #expect(result == 16)
   }
 
-  @Test func part2() async throws {
-    let result = Day04().part2(input: exampleInput)
+  let exampleInputPart2 = """
+    rro??
+    ?g
+    ?g???
+    ??r?????
+    ??g?
+    ??
+    yy?v?o
+    ???v
+    b?g??
+    ?y??v?or
+    ????r?o
+    ??
+    ?????
+    ?r??v?r
+    """
 
-    #expect(result == 0)
+  @Test func part2() async throws {
+    let result = Day04().part2(input: exampleInputPart2)
+
+    #expect(result == 16)
   }
 }

@@ -19,22 +19,20 @@ struct Day04: AdventDay {
     })
   }
 
+  func findMinimumInstructions(line: [Character]) -> Int {
+    (1...line.count).first(where: { validRepeat(line: line, freq: $0) })!
+  }
+
   func part1(input: String) -> Int {
     input.split(separator: "\n").reduce(
       0,
       { total, line in
-        let lineArr: [Character] = line.map { $0 }
-        for i: Int in 1...line.count {
-          if validRepeat(line: lineArr, freq: i) {
-            return total + i
-          }
-        }
-        print("No Match!!")
-        return total
+        total + findMinimumInstructions(line: line.map { $0 })
       })
   }
 
   func part2(input: String) -> Int {
-    0
+    let fullBarcode = input.replacing("\n", with: "")
+    return findMinimumInstructions(line: fullBarcode.map { $0 })
   }
 }
