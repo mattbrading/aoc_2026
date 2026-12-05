@@ -1,8 +1,6 @@
 import ArgumentParser
 import Foundation
 
-// 7874 is the aim
-
 struct Day04: AdventDay {
   static let configuration = CommandConfiguration(commandName: "day04")
 
