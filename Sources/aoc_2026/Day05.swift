@@ -49,7 +49,6 @@ struct Day05: AdventDay {
       .map { String($0) }
 
     var visited = [0: 0]
-    var skipped = 0
 
     func nextValues(display: Int = 0, depth: Int = 1) {
       if depth > 3 { return }
@@ -58,7 +57,6 @@ struct Day05: AdventDay {
         let next = applyButton(display: display, button: button)
         if let highestDepth = visited[next] {
           if highestDepth <= depth {
-            skipped += 1
             continue
           }
         }
@@ -76,6 +74,36 @@ struct Day05: AdventDay {
   }
 
   func part2(input: String) -> Int {
-    0
+    let buttons =
+      input
+      .split(separator: " ")
+      .map { String($0) }
+
+    var visited = Set([0])
+
+    func nextValues(displays: Set<Int>) {
+      var nextDisplays = Set<Int>()
+
+      displays.forEach { display in
+        buttons.forEach { button in
+          let nextDisplay = applyButton(display: display, button: button)
+
+          if String(nextDisplay).count <= 4 {
+            if !visited.contains(nextDisplay) {
+              visited.insert(nextDisplay)
+              nextDisplays.insert(nextDisplay)
+            }
+          }
+        }
+      }
+
+      if !nextDisplays.isEmpty {
+        nextValues(displays: nextDisplays)
+      }
+    }
+
+    nextValues(displays: [0])
+
+    return visited.reduce(0, { $0 + $1 })
   }
 }
