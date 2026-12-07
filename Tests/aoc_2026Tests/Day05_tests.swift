@@ -31,13 +31,12 @@ struct Day05Tests {
       (16, "[/7]", 2),
     ])
   func testIndividualButtons(_ startDisp: Int, button: String, endDisp: Int) {
-    let result = Day05().applyButton(display: startDisp, button: button)
+    let result = Day05().applyButton(display: startDisp, button: Day05.Button.from(button[...]))
     #expect(result == endDisp)
   }
 
   @Test func part2() async throws {
     let result = Day05().part2(input: exampleInput)
-
     #expect(result == 35_332_647)
   }
 }

@@ -6,6 +6,42 @@ struct Day05: AdventDay {
 
   @Argument() var inputFile: String
 
+  enum Button {
+    case oct
+    case bksp
+    case append(Substring)
+    case multiply(Int)
+    case divide(Int)
+    case replace(Substring, Substring)
+
+    static func from(_ input: Substring) -> Button {
+      let buttonRegex =
+        /^\[(?'a'[0-9]*)(?'cmd'(?:\*|\/|oct|bksp|->)?)(?'b'[0-9]*)\]$/
+
+      let match = input.firstMatch(of: buttonRegex)!
+
+      let btn: Button? =
+        switch match.cmd {
+        case "oct":
+          .oct
+        case "bksp":
+          .bksp
+        case "*":
+          .multiply(Int(match.b)!)
+        case "/":
+          .divide(Int(match.b)!)
+        case "->":
+          .replace(match.a, match.b)
+        case "":
+          .append(match.a)
+        default:
+          nil
+        }
+
+      return btn!
+    }
+  }
+
   func backspace(input: String) -> String {
     if input.count == 1 {
       return "0"
@@ -15,38 +51,31 @@ struct Day05: AdventDay {
     return out
   }
 
-  func applyButton(display: Int, button: String) -> Int {
-    let buttonRegex =
-      /^\[(?'a'[0-9]*)(?'cmd'(?:\*|\/|oct|bksp|->)?)(?'b'[0-9]*)\]$/
+  func applyButton(display: Int, button: Button) -> Int {
 
     let dispStr = String(display)
 
-    if let match = button.firstMatch(of: buttonRegex) {
-      return switch match.cmd {
-      case "oct":
-        Int(String(display, radix: 8))!
-      case "bksp":
-        Int(backspace(input: dispStr))!
-      case "*":
-        display * Int(match.b)!
-      case "/":
-        display / Int(match.b)!
-      case "->":
-        Int(dispStr.replacing(match.a, with: match.b))!
-      case "":
-        display == 0 ? Int(match.a)! : Int(dispStr + match.a)!
-      default:
-        0
-      }
+    return switch button {
+    case .oct:
+      Int(String(display, radix: 8))!
+    case .bksp:
+      Int(backspace(input: dispStr))!
+    case .multiply(let n):
+      display * n
+    case .divide(let n):
+      display / n
+    case .replace(let a, let b):
+      Int(dispStr.replacing(a, with: b))!
+    case .append(let n):
+      display == 0 ? Int(n)! : Int(dispStr + n)!
     }
-    return 0
   }
 
   func part1(input: String) -> Int {
     let buttons =
       input
       .split(separator: " ")
-      .map { String($0) }
+      .map { Button.from($0) }
 
     var visited = [0: 0]
 
@@ -77,7 +106,7 @@ struct Day05: AdventDay {
     let buttons =
       input
       .split(separator: " ")
-      .map { String($0) }
+      .map { Button.from($0) }
 
     var visited = Set([0])
 
