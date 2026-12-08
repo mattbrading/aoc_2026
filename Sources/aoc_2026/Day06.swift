@@ -1,8 +1,6 @@
 import ArgumentParser
 import Foundation
 
-// 1519 is too high
-
 struct Day06: AdventDay {
   typealias Part1Result = Int
   typealias Part2Result = String
