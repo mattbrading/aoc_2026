@@ -4,6 +4,9 @@ import Foundation
 // 1519 is too high
 
 struct Day06: AdventDay {
+  typealias Part1Result = Int
+  typealias Part2Result = String
+
   static let configuration = CommandConfiguration(commandName: "day06")
 
   @Argument() var inputFile: String
@@ -32,7 +35,7 @@ struct Day06: AdventDay {
     return map
   }
 
-  func part1(input: String) -> Int {
+  func untangleCables(input: String) -> [[Int]] {
     let nodes = parseNodes(input: input)
 
     let corners = nodes.filter({ _, neighbours in neighbours.count == 2 }).keys
@@ -89,11 +92,74 @@ struct Day06: AdventDay {
       })
     })
 
+    return grid
+  }
+
+  func part1(input: String) -> Part1Result {
+    let grid = untangleCables(input: input)
+    let size = grid.first!.count
     let midpoint = size / 2
     return grid[midpoint][midpoint]
   }
 
-  func part2(input: String) -> Int {
-    0
+  func solvePart2(
+    input: String,
+    positions: [Int: (Int, Int)] = [1: (47, 30), 2: (29, 59), 3: (56, 35)],
+    find: Int = 2026
+  ) -> (Int, Int) {
+    let grid = untangleCables(input: input)
+
+    let toFind = Set(positions.keys + [find])
+
+    var found = [Int: (Int, Int)]()
+
+    grid.enumerated().forEach({ rowIdx, row in
+      row.enumerated().forEach({ colIdx, val in
+        if toFind.contains(val) {
+          found[val] = (rowIdx, colIdx)
+        }
+      })
+    })
+
+    let edges = [(1, 2), (2, 3), (3, 1)]
+
+    let edgeA = edges.map { a, b in
+      let a = positions[a]!
+      let b = positions[b]!
+      return (b.0 - a.0, b.1 - a.1)
+    }.first(where: { dx, dy in abs(dx) != abs(dy) })!
+
+    let edgeB = edges.map { a, b in
+      let a = found[a]!
+      let b = found[b]!
+      return (b.0 - a.0, b.1 - a.1)
+    }.first(where: { dx, dy in abs(dx) != abs(dy) })!
+
+    let (posC, cdx, cdy) = edges.map { a, _ in
+      let a = found[a]!
+      let b = found[find]!
+      return (a, b.0 - a.0, b.1 - a.1)
+    }.first(where: { _, dx, dy in abs(dx) != abs(dy) })!
+
+    let flipped = abs(edgeA.0) == abs(edgeB.1)
+
+    let fx = edgeB.0 / (flipped ? edgeA.1 : edgeA.0)
+    let fy = edgeB.1 / (flipped ? edgeA.0 : edgeA.1)
+
+    let newEdgeC = flipped ? (cdy * fy, cdx * fx) : (cdx * fx, cdy * fy)
+
+    let cId = found.first(where: { _, value in value == posC })!.key
+    let fromC = positions[cId]!
+
+    let foundPoint = (fromC.0 + newEdgeC.0, fromC.1 + newEdgeC.1)
+
+    return foundPoint
+  }
+
+  func part2(
+    input: String
+  ) -> Part2Result {
+    let (x, y) = solvePart2(input: input)
+    return "\(x),\(y)"
   }
 }

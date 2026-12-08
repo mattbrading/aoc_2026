@@ -22,8 +22,11 @@ struct Day06Tests {
   }
 
   @Test func part2() async throws {
-    let result = Day06().part2(input: exampleInput)
+    let result = Day06().solvePart2(
+      input: exampleInput,
+      positions: [1: (11, 20), 2: (10, 22), 3: (12, 20)],
+      find: 7)
 
-    #expect(result == 0)
+    #expect(result == (12, 22))
   }
 }
