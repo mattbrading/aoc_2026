@@ -14,6 +14,7 @@ struct AoC2026: AsyncParsableCommand {
             Day05.self,
             Day06.self,
             Day07.self,
+            Day08.self,
         ]
     )
 }
