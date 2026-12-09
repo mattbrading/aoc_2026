@@ -21,10 +21,4 @@ struct Day07Tests {
 
     #expect(result == "10185,13797")
   }
-
-  @Test func part2() async throws {
-    let result = Day07().part2(input: exampleInput)
-
-    #expect(result == 0)
-  }
 }

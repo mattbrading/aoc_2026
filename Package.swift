@@ -12,6 +12,10 @@ let package = Package(
             url: "https://github.com/apple/swift-collections.git",
             .upToNextMinor(from: "1.7.0")
         ),
+        .package(
+            url: "https://github.com/swiftlang/swift-subprocess.git",
+            .upToNextMinor(from: "0.4.0")
+        ),
     ],
     targets: [
         .executableTarget(
@@ -19,6 +23,7 @@ let package = Package(
             dependencies: [
                 .product(name: "ArgumentParser", package: "swift-argument-parser"),
                 .product(name: "Collections", package: "swift-collections"),
+                .product(name: "Subprocess", package: "swift-subprocess"),
             ],
             swiftSettings: [
                 .enableUpcomingFeature("ApproachableConcurrency")
